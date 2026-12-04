@@ -1,0 +1,148 @@
+{
+  "entries": [
+    {
+      "id": "roland-person-docent",
+      "entity": "roland-person",
+      "surface": "Roland",
+      "language": "fr",
+      "channel": "docent",
+      "context": "running",
+      "reading": "/ʁɔ.lɑ̃/（拟）",
+      "note": "讲解员侧只有口头大概读音，未见批复，保留为待核。",
+      "status": "tentative",
+      "source": null
+    },
+    {
+      "id": "roland-person-tts",
+      "entity": "roland-person",
+      "surface": "Roland",
+      "language": "fr",
+      "channel": "tts",
+      "context": "running",
+      "reading": "/ʁɔ.lɑ̃d/",
+      "note": "策展团队仅批准语音合成器读出词尾辅音 d 的特别读法。",
+      "status": "approved",
+      "source": "curator-note"
+    },
+    {
+      "id": "roland-work-tts-title",
+      "entity": "roland-work",
+      "surface": "Roland",
+      "language": "fr",
+      "channel": "tts",
+      "context": "title",
+      "reading": "/ʁɔ.lɑ̃/",
+      "note": "题名按标准法语拼读，不加词尾 d；与同名作者的特别读法有意区分。",
+      "status": "approved",
+      "source": "curator-note"
+    },
+    {
+      "id": "roland-work-docent-title",
+      "entity": "roland-work",
+      "surface": "Roland",
+      "language": "fr",
+      "channel": "docent",
+      "context": "title",
+      "reading": "/ʁɔ.lɑ̃/",
+      "note": "讲解员侧题名沿用标准拼读。",
+      "status": "approved",
+      "source": "label-card"
+    },
+    {
+      "id": "aubes-docent-title",
+      "entity": "aubes",
+      "surface": "Les Aubes",
+      "language": "fr",
+      "channel": "docent",
+      "context": "title",
+      "reading": "/le ob/",
+      "note": "展签题名逐词拼读，les 与 Aubes 之间不连音。",
+      "status": "approved",
+      "source": "label-card"
+    },
+    {
+      "id": "aubes-tts-title",
+      "entity": "aubes",
+      "surface": "Les Aubes",
+      "language": "fr",
+      "channel": "tts",
+      "context": "title",
+      "reading": "/le ob/",
+      "note": "展签题名逐词拼读，les 与 Aubes 之间不连音。",
+      "status": "approved",
+      "source": "label-card"
+    },
+    {
+      "id": "aubes-tts-running",
+      "entity": "aubes",
+      "surface": "Les Aubes",
+      "language": "fr",
+      "channel": "tts",
+      "context": "running",
+      "reading": "/le.z‿ob/",
+      "note": "正常行文保留连音，les 词尾 s 与元音开头的 Aubes 连读成 /z/。",
+      "status": "approved",
+      "source": "curator-note"
+    },
+    {
+      "id": "aubes-docent-running",
+      "entity": "aubes",
+      "surface": "Les Aubes",
+      "language": "fr",
+      "channel": "docent",
+      "context": "running",
+      "reading": "/le.z‿ob/",
+      "note": "讲解员正常行文同样保留连音；与题名的逐词拼读不同。",
+      "status": "approved",
+      "source": "label-card"
+    },
+    {
+      "id": "aube-vive-tts-title",
+      "entity": "aube-vive",
+      "surface": "L'Aube vive",
+      "language": "fr",
+      "channel": "tts",
+      "context": "title",
+      "reading": "/lob viv/",
+      "note": "省音题名按展签拼读。",
+      "status": "approved",
+      "source": "label-card"
+    },
+    {
+      "id": "aube-vive-docent-title",
+      "entity": "aube-vive",
+      "surface": "L'Aube vive",
+      "language": "fr",
+      "channel": "docent",
+      "context": "title",
+      "reading": "/lob viv/",
+      "note": "省音题名按展签拼读。",
+      "status": "approved",
+      "source": "label-card"
+    },
+    {
+      "id": "songe-tts-title",
+      "entity": "songe",
+      "surface": "Songe",
+      "language": "fr",
+      "channel": "tts",
+      "context": "title",
+      "reading": "/sɔ̃ʒ/（拟）",
+      "note": "借展作品只有大概读音，且无展签事实来源，待核。",
+      "status": "tentative",
+      "source": null
+    },
+    {
+      "id": "aubes-docent-drift",
+      "entity": "aubes",
+      "surface": "Les Aube",
+      "language": "fr",
+      "channel": "docent",
+      "context": "title",
+      "reading": "/le ob/",
+      "note": "讲解员为贴近不连音读法删掉了词尾 s，但展签题名写作 Les Aubes，须重开复核。",
+      "status": "approved",
+      "source": "curator-note"
+    }
+  ]
+}

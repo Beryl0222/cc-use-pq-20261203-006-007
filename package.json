@@ -10,6 +10,7 @@
     "build": "node node_modules/typescript/bin/tsc -p tsconfig.json",
     "test": "npm run build && node --test dist/tests/*.test.js",
     "acceptance": "npm run build && node dist/tests/acceptance.js",
+    "voice-acceptance": "npm run build && node dist/tests/voice-acceptance.js",
     "start": "node dist/src/cli.js"
   },
   "devDependencies": {

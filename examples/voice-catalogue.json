@@ -1,0 +1,173 @@
+{
+  "book": "voice-book",
+  "revision": 1,
+  "sources": [
+    {
+      "id": "label-card",
+      "title": "展签题名登记卡",
+      "edition": 2
+    },
+    {
+      "id": "curator-note",
+      "title": "策展团队读法批复",
+      "edition": 1
+    }
+  ],
+  "entities": [
+    {
+      "id": "roland-person",
+      "kind": "person",
+      "names": {
+        "zh": ["罗朗"],
+        "fr": ["Roland"]
+      },
+      "sections": []
+    },
+    {
+      "id": "roland-work",
+      "kind": "work",
+      "names": {
+        "zh": ["罗朗"],
+        "fr": ["Roland"]
+      },
+      "sections": ["hall"]
+    },
+    {
+      "id": "aubes",
+      "kind": "work",
+      "names": {
+        "zh": ["曙光"],
+        "fr": ["Les Aubes"]
+      },
+      "sections": ["hall"]
+    },
+    {
+      "id": "aube-vive",
+      "kind": "work",
+      "names": {
+        "zh": ["鲜活的黎明"],
+        "fr": ["L'Aube vive"]
+      },
+      "sections": ["hall"]
+    },
+    {
+      "id": "songe",
+      "kind": "work",
+      "names": {
+        "zh": ["梦"],
+        "fr": ["Songe"]
+      },
+      "sections": ["annex"]
+    },
+    {
+      "id": "studio",
+      "kind": "form",
+      "names": {
+        "zh": ["纸面水彩"],
+        "fr": ["aquarelle sur papier"]
+      },
+      "sections": []
+    }
+  ],
+  "facts": [
+    {
+      "id": "roland-author-fact",
+      "work": "roland-work",
+      "predicate": "author",
+      "target": "roland-person",
+      "polarity": "asserted",
+      "source": "label-card",
+      "quotation": "展签登记：作品 Roland 作者为 Roland"
+    },
+    {
+      "id": "aubes-form-fact",
+      "work": "aubes",
+      "predicate": "form",
+      "target": "studio",
+      "polarity": "asserted",
+      "source": "label-card",
+      "quotation": "展签登记：Les Aubes 形制为纸面水彩"
+    },
+    {
+      "id": "aube-vive-form-fact",
+      "work": "aube-vive",
+      "predicate": "form",
+      "target": "studio",
+      "polarity": "asserted",
+      "source": "label-card",
+      "quotation": "展签登记：L'Aube vive 形制为纸面水彩"
+    }
+  ],
+  "sections": [
+    {
+      "id": "hall",
+      "label": "主厅"
+    },
+    {
+      "id": "annex",
+      "label": "附录墙"
+    }
+  ],
+  "passages": {
+    "zh": [
+      {
+        "id": "vz1",
+        "section": "hall",
+        "text": "《罗朗》的作者是罗朗。",
+        "required": true,
+        "voice": "catalogue"
+      },
+      {
+        "id": "vz2",
+        "section": "hall",
+        "text": "《曙光》与《鲜活的黎明》并列悬挂。",
+        "required": true,
+        "voice": "catalogue"
+      },
+      {
+        "id": "vz3",
+        "section": "hall",
+        "text": "《曙光》为纸面水彩。",
+        "required": true,
+        "voice": "catalogue"
+      },
+      {
+        "id": "vz4",
+        "section": "annex",
+        "text": "《梦》陈列在附录墙。",
+        "required": false,
+        "voice": "catalogue"
+      }
+    ],
+    "fr": [
+      {
+        "id": "vf1",
+        "section": "hall",
+        "text": "«Roland» est une oeuvre de Roland.",
+        "required": true,
+        "voice": "catalogue"
+      },
+      {
+        "id": "vf2",
+        "section": "hall",
+        "text": "«Les Aubes» et «L'Aube vive» sont présentées côte à côte.",
+        "required": true,
+        "voice": "catalogue"
+      },
+      {
+        "id": "vf3",
+        "section": "hall",
+        "text": "L'artiste revient sur Les Aubes dans son journal.",
+        "required": true,
+        "voice": "catalogue"
+      },
+      {
+        "id": "vf4",
+        "section": "annex",
+        "text": "«Songe» occupe le mur de l'annexe.",
+        "required": false,
+        "voice": "catalogue"
+      }
+    ]
+  }
+}

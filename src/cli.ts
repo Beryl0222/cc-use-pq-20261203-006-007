@@ -11,10 +11,17 @@ import {concordance} from './review/concordance.js';
 import {search} from './linguistics/search.js';
 import {compareEditions, edition, type Edition} from './review/edition.js';
 import {emptyJournal, head, readJournal, record} from './review/journal.js';
+import {readGlossary} from './voice/glossary.js';
+import {annotateVoice} from './voice/annotate.js';
+import {buildVoiceRelease, replayVoiceRelease} from './voice/release.js';
 
 async function loadEdition(file: string, ruleFile?: string) {
   const [bundle, configuration] = await Promise.all([inputFile(file), ruleFile ? inputFile(ruleFile) : {}]);
   return edition(readCatalogue(bundle), readRules(configuration));
+}
+
+async function loadGlossary(e: Edition, file: string) {
+  return readGlossary(await inputFile(file), e.catalogue);
 }
 
 async function loadJournal(file: string, e: Edition) {
@@ -115,6 +122,44 @@ const commands = {
     await outputFile(destination, result);
     return {sourceHash: result.sourceHash, misses: result.misses.length};
   },
+
+  async voice(args: string[]) {
+    count(args, 3, 1);
+    const [file, glossaryFile, destination, ruleFile] = args;
+    differentPath(destination, file, glossaryFile, ruleFile);
+    const e = await loadEdition(file, ruleFile);
+    const glossary = await loadGlossary(e, glossaryFile);
+    const data = annotateVoice(e, glossary);
+    await outputFile(destination, data);
+    return {
+      glossaryHash: data.glossaryHash,
+      drift: data.drift.length,
+      channels: data.channels.map(c => c.channel),
+    };
+  },
+
+  async voicerelease(args: string[]) {
+    count(args, 4, 1);
+    const [file, glossaryFile, requestFile, destination, ruleFile] = args;
+    differentPath(destination, file, glossaryFile, requestFile, ruleFile);
+    const e = await loadEdition(file, ruleFile);
+    const glossary = await loadGlossary(e, glossaryFile);
+    const prepared = buildVoiceRelease(e, glossary, await inputFile(requestFile));
+    await outputFile(destination, prepared);
+    return {
+      digest: prepared.digest,
+      released: prepared.clips.map(c => c.id),
+      blocked: prepared.blocked.map(c => c.id),
+    };
+  },
+
+  async voicereplay(args: string[]) {
+    count(args, 3, 1);
+    const [file, glossaryFile, snapshot, ruleFile] = args;
+    const e = await loadEdition(file, ruleFile);
+    const glossary = await loadGlossary(e, glossaryFile);
+    return replayVoiceRelease(e, glossary, await inputFile(snapshot));
+  },
 };
 
 const usage = {
@@ -126,6 +171,9 @@ const usage = {
   assess: 'assess BOOK EXAMPLES REPORT [RULES]',
   search: 'search BOOK QUERY REPORT [RULES]',
   concordance: 'concordance BOOK JOURNAL WORKS REPORT [RULES]',
+  voice: 'voice BOOK GLOSSARY REPORT [RULES]',
+  voicerelease: 'voicerelease BOOK GLOSSARY REQUEST OUTPUT [RULES]',
+  voicereplay: 'voicereplay BOOK GLOSSARY SNAPSHOT [RULES]',
 };
 
 export async function main(args: string[]) {
